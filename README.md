@@ -8,18 +8,18 @@ that points to a handle nobody recognizes.
 The core is pure Python standard library: no network calls, no accounts,
 no API keys. QR PNG generation is an optional extra.
 
-[![CI](https://github.com/CoworkLab/upi-link-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/CoworkLab/upi-link-kit/actions/workflows/ci.yml)
+[![CI](https://github.com/micoxteam/upi-link-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/micoxteam/upi-link-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Install
 
 ```bash
-pip install git+https://github.com/CoworkLab/upi-link-kit.git
+pip install git+https://github.com/micoxteam/upi-link-kit.git
 # with QR PNG support:
 pip install "upi-link-kit[qr]"
 
 # or from a clone, no install needed:
-git clone https://github.com/CoworkLab/upi-link-kit.git
+git clone https://github.com/micoxteam/upi-link-kit.git
 cd upi-link-kit
 python -m upi_link_kit --help
 ```
