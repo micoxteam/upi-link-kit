@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (with QR extra)
+        run: pip install -e '.[qr]'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test (generate -> parse -> batch -> QR)
+        run: |
+          LINK=$(upi-link-kit generate --payee-vpa shop@okhdfcbank --payee-name "Sharma Store" --amount 499 --note "Order 1023")
+          echo "$LINK" | grep -q 'am=499.00'
+          upi-link-kit parse "$LINK"
+          upi-link-kit batch examples/invoices.csv --out-dir out --qr
+          test -f out/links.json && test -f out/qr/INV-101.png
+          # Tampered duplicate-pa link must fail with exit 2
+          if upi-link-kit parse "upi://pay?pa=shop@ybl&pa=evil@ybl&am=10"; then
+            echo "tamper check FAILED"; exit 1
+          fi

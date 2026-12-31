@@ -1,0 +1,4 @@
+id,vpa,name,amount,note,txn_ref
+INV-101,shop@okhdfcbank,Sharma General Store,499,Order 101,INV101
+INV-102,9876543210@ybl,Ravi Kumar,1200.50,Delivery charges,INV102
+INV-103,priya.studio@paytm,Priya Studio,,Consultation booking,INV103
